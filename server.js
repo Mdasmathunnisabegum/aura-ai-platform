@@ -172,6 +172,75 @@ async function executeCode(language, source) {
   });
 }
 
+function detectChatTopics(prompt) {
+  const lower = prompt.toLowerCase();
+  const topics = [];
+  [
+    ["Python", /\bpython\b/],
+    ["Java", /\bjava\b/],
+    ["C++", /\bc\+\+\b|\bcpp\b/],
+    ["C", /\bc language\b|\bc programming\b|\bpointers?\b/],
+    ["SQL", /\bsql\b|\bdatabase\b|\bquery\b|\bjoins?\b/],
+    ["Cloud", /\bcloud\b|\baws\b|\bazure\b|\bgcp\b/],
+    ["Cybersecurity", /\bcyber\b|\bsecurity\b|\bsoc\b|\bowasp\b|\bhacking\b/],
+    ["DevOps", /\bdevops\b|\bplatform\b|\bdocker\b|\bkubernetes\b|\bterraform\b|\bci\/cd\b/],
+    ["Data Science", /\bdata science\b|\bmachine learning\b|\bml\b|\bpandas\b|\bmodel\b/]
+  ].forEach(([name, regex]) => {
+    if (regex.test(lower)) topics.push(name);
+  });
+  return topics;
+}
+
+function generateChatReply(prompt) {
+  const text = String(prompt || "").trim();
+  const lower = text.toLowerCase();
+  const topics = detectChatTopics(text);
+  const isFresher = /\bfresher\b|\bbeginner\b|\bnew\b|\bstart\b/.test(lower);
+  const wantsCompare = topics.length > 1 || /\bor\b|compare|which is better/.test(lower);
+
+  if (!text) {
+    return "I am here. Ask me what you want to learn, paste code, or tell me your target role and I will guide you step by step.";
+  }
+
+  if (/\bhi\b|\bhello\b|\bhey\b/.test(lower)) {
+    return "Hey, welcome back. I am Aura AI. Tell me your goal in simple words, like \"I am fresher and want a DevOps job\" or \"explain Python lists\". I will answer like a mentor: clear path, examples, practice, and next steps.";
+  }
+
+  if (wantsCompare && topics.includes("Python") && topics.includes("Java")) {
+    return `${isFresher ? "For a fresher, I would choose Python first and Java next." : "Both are strong, but the better choice depends on your target role."}\n\nPython is easier to start, faster for projects, and very useful for AI, automation, data science, scripting, and interviews. Java is excellent for backend jobs, OOP, enterprise systems, Android direction, and strong long-term software engineering depth.\n\nMy honest recommendation:\n1. Start Python for confidence and DSA basics.\n2. Build 2 small projects.\n3. Learn Java OOP and collections after that.\n4. Keep SQL alongside both, because almost every job values it.\n\nIf your target is AI/data: Python first.\nIf your target is backend enterprise: Java is very important.\nBest balanced path: Python -> SQL -> Java -> DSA projects.\n\nPython basics: https://www.w3schools.com/python/\nJava basics: https://www.w3schools.com/java/`;
+  }
+
+  if (/complexity|best logic|optimi[sz]e|algorithm|dsa|array|list|string|code/.test(lower)) {
+    return "Let us think like an interviewer.\n\nBest logic process:\n1. Understand input and expected output.\n2. Check constraints: small input can use simple loops; large input needs better data structures.\n3. Pick the structure: hash map for lookup, stack for brackets, queue for BFS, two pointers for sorted arrays, recursion/DP for repeated subproblems.\n4. Write clean code first, then optimize.\n\nTypical complexities:\n- Single loop: O(n) time, O(1) space.\n- Nested loops: O(n^2) time.\n- Hash map/set: O(n) time, O(n) space.\n- Binary search: O(log n) time.\n\nPaste your exact problem or code and I will tell you the best logic, output, time complexity, and space complexity.";
+  }
+
+  if (/certification|certificate|package|salary|job/.test(lower)) {
+    return "For better job chances, do not depend only on certificates. Use this combo: certification + GitHub projects + resume proof + interview practice.\n\nStrong choices:\nCloud: AWS Solutions Architect Associate.\nDevOps/platform: CKA or Terraform Associate.\nCybersecurity: Security+ first, then CEH or cloud security.\nData science: Google Data Analytics, Azure Data Scientist, or strong ML projects.\nSoftware: Java/Python projects, SQL, DSA, and system basics.\n\nFor high package chances, build projects that look real: deployed app, documentation, screenshots, architecture diagram, and clean GitHub README.";
+  }
+
+  if (topics.length === 1) {
+    const topic = topics[0];
+    const links = {
+      Python: "https://www.w3schools.com/python/",
+      Java: "https://www.w3schools.com/java/",
+      "C++": "https://www.w3schools.com/cpp/",
+      C: "https://www.w3schools.com/c/",
+      SQL: "https://www.w3schools.com/sql/",
+      Cloud: "https://www.w3schools.com/aws/",
+      Cybersecurity: "https://www.w3schools.com/cybersecurity/",
+      DevOps: "https://www.w3schools.com/git/",
+      "Data Science": "https://www.w3schools.com/datascience/"
+    };
+    return `${topic} is a good direction. Here is a friendly path:\n\n1. Learn basics from simple examples.\n2. Practice daily with small tasks.\n3. Build one project that proves the skill.\n4. Take quizzes and revise weak areas.\n5. Add the project to GitHub with a clean README.\n\nFor learning, start here: ${links[topic]}\n\nTell me your experience level and daily study time, and I will make a weekly plan for ${topic}.`;
+  }
+
+  if (/roadmap|learn|study|start/.test(lower)) {
+    return "Yes, I can make a roadmap. Tell me three things:\n\n1. Which technology or role?\n2. Are you fresher or experienced?\n3. How many hours can you study daily?\n\nThen I will give you a clear plan with basics, practice, projects, quizzes, certification suggestions, and interview preparation.";
+  }
+
+  return "I understand. Let us make this useful. Tell me a little more about your goal, and I will guide you directly.\n\nYou can ask:\n- Which language should I learn first?\n- Explain this code.\n- Give me a roadmap for cloud.\n- Suggest certifications for DevOps.\n- Give best logic and complexity for this problem.\n\nI will keep the answer friendly, practical, and job-focused.";
+}
+
 const server = http.createServer(async (req, res) => {
   if (req.method === "POST" && req.url === "/api/run") {
     try {
@@ -180,6 +249,16 @@ const server = http.createServer(async (req, res) => {
       sendJson(res, 200, result);
     } catch (error) {
       sendJson(res, 400, { ok: false, stdout: "", stderr: error.message });
+    }
+    return;
+  }
+
+  if (req.method === "POST" && req.url === "/api/chat") {
+    try {
+      const { message } = await readJson(req);
+      sendJson(res, 200, { reply: generateChatReply(message) });
+    } catch (error) {
+      sendJson(res, 400, { reply: "I could not read that message. Please try again in simple words." });
     }
     return;
   }

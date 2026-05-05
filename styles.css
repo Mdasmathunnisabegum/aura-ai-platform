@@ -108,7 +108,7 @@ button {
   height: 76px;
   flex: 0 0 auto;
   border-radius: 8px;
-  box-shadow: 0 0 34px rgba(255, 209, 102, .25);
+  box-shadow: 0 0 34px rgba(240, 246, 252, .18), 0 0 54px rgba(88, 166, 255, .18);
 }
 
 .brand-mark.small {
@@ -222,6 +222,12 @@ textarea:focus {
   border: 0;
   border-radius: 6px;
   font-weight: 800;
+}
+
+.primary-action:disabled,
+.prompt-bar button:disabled {
+  cursor: wait;
+  opacity: .72;
 }
 
 .primary-action,
@@ -514,11 +520,31 @@ textarea:focus {
 }
 
 .topic-cloud span,
-.integration-stack span {
+.integration-stack button {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--text);
+  background: #07101c;
+}
+
+.integration-stack button {
+  min-height: 42px;
+  text-align: left;
+  font-weight: 800;
+}
+
+.integration-stack button:hover,
+.integration-stack button:focus {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.architecture-note {
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: #07101c;
 }
 

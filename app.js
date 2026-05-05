@@ -448,7 +448,7 @@ function assistantReply(prompt) {
   const lower = prompt.toLowerCase();
   const technologies = detectTechnologies(prompt);
 
-  if (lower.includes("hi") || lower.includes("hello") || lower.includes("hey")) {
+  if (/\bhi\b|\bhello\b|\bhey\b/.test(lower)) {
     return "Hey, I am Aura AI. Tell me what you want to learn, your current level, and your goal. I can suggest a learning path, explain concepts, help with code, give quizzes, recommend certifications, and guide you like a friendly mentor.";
   }
 
@@ -473,6 +473,20 @@ function assistantReply(prompt) {
   }
 
   return "I can help with that. To give the best answer, tell me your target technology or role. You can ask things like:\n\nShould I learn Python or Java as a fresher?\nGive me a cloud roadmap.\nExplain SQL joins.\nSuggest best logic and complexity for an array problem.\nWhich certification should I do for DevOps?";
+}
+
+async function requestChatReply(prompt) {
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: prompt })
+    });
+    const result = await response.json();
+    return result.reply || assistantReply(prompt);
+  } catch (error) {
+    return assistantReply(prompt);
+  }
 }
 
 function activeQuizList() {
@@ -594,6 +608,24 @@ function renderQuickPrompts() {
   });
 }
 
+function renderArchitectureControls() {
+  const details = {
+    "API Gateway": "API Gateway is the front door for Aura AI. It receives chat, quiz, code runner, login, and admin requests, then sends each request to the correct backend service.",
+    "LLM Router": "LLM Router decides which AI model should answer. In production it can choose Grok, OpenAI, Gemini, or a cheaper fallback model depending on the question.",
+    "Web Search Tool": "Web Search Tool lets Aura AI check trusted learning websites and current documentation before answering. This is how the platform can stay updated.",
+    "Vector Knowledge Base": "Vector Knowledge Base stores lessons, notes, quizzes, uploaded PDFs, and admin content so the chatbot can answer using Aura AI's own learning material.",
+    "Admin Content Console": "Admin Content Console is where you, as admin, can update lessons, quizzes, certifications, announcements, and learning paths without changing code."
+  };
+
+  $$("#integrationStack button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const layer = button.dataset.architecture;
+      $("#architectureNote").textContent = details[layer];
+      addMessage("ai", `${layer}: ${details[layer]}`);
+    });
+  });
+}
+
 $("#loginForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const role = new FormData(event.currentTarget).get("role");
@@ -635,11 +667,17 @@ $("#saveAdminButton").addEventListener("click", () => {
 $("#promptForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const input = $("#promptInput");
+  const askButton = $("#promptForm button");
   const prompt = input.value.trim();
   if (!prompt) return;
   addMessage("user", prompt);
   input.value = "";
-  setTimeout(() => addMessage("ai", assistantReply(prompt)), 220);
+  askButton.disabled = true;
+  requestChatReply(prompt)
+    .then((reply) => addMessage("ai", reply))
+    .finally(() => {
+      askButton.disabled = false;
+    });
 });
 
 renderDashboard();
@@ -647,6 +685,7 @@ renderTracks();
 renderQuiz();
 renderCareer();
 renderQuickPrompts();
+renderArchitectureControls();
 $("#codeInput").value = codeExamples.javascript;
 addMessage("ai", "Hi, I am Aura AI. Tell me what technology you want to learn, and I will give you a pathway, W3Schools basics, practice, quizzes, projects, and complexity guidance.");
 
