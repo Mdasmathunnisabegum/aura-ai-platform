@@ -344,7 +344,7 @@ function renderTracks() {
       <h4>${track.title}</h4>
       <p>${track.summary}</p>
       <ul>${track.modules.map((module) => `<li>${module}</li>`).join("")}</ul>
-      <a class="resource-link" href="${track.w3}" target="_blank" rel="noreferrer">Open W3Schools basics</a>
+      <a class="resource-link" href="${track.w3}">Open W3Schools basics</a>
     </article>
   `).join("");
 }
