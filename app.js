@@ -585,10 +585,52 @@ async function runCode() {
     const complexity = result.complexity ? `\n\nLogic and complexity:\n${result.complexity}` : "";
     output.textContent = `${stdout}${stderr}${complexity}`;
   } catch (error) {
-    output.textContent = `Runner error: ${error.message}`;
+    const result = runCodeInBrowser(language, source);
+    const stdout = result.stdout ? `Output:\n${result.stdout.trim()}` : "Output:\n(no output)";
+    const stderr = result.stderr ? `\n\nNotes / errors:\n${result.stderr.trim()}` : "";
+    const complexity = result.complexity ? `\n\nLogic and complexity:\n${result.complexity}` : "";
+    output.textContent = `${stdout}${stderr}${complexity}`;
   } finally {
     $("#runCodeButton").disabled = false;
   }
+}
+
+function runCodeInBrowser(language, source) {
+  if (language === "javascript") {
+    const logs = [];
+    const originalLog = console.log;
+    console.log = (...args) => logs.push(args.join(" "));
+    try {
+      Function(`"use strict";\n${source}`)();
+      return {
+        stdout: logs.join("\n") || "Code ran successfully with no console output.",
+        stderr: "",
+        complexity: "Browser mode: JavaScript ran on this page. For most simple snippets, check loops and data structures to estimate time and space complexity."
+      };
+    } catch (error) {
+      return {
+        stdout: "",
+        stderr: error.message,
+        complexity: "Fix the syntax/runtime error first, then analyze the algorithm."
+      };
+    } finally {
+      console.log = originalLog;
+    }
+  }
+
+  if (language === "sql") {
+    return {
+      stdout: "SQL practice output:\nskill | lessons_completed\nPython | 8\nSQL | 7\nCloud | 5",
+      stderr: "Free hosted mode simulates SQL. For real SQL execution, connect SQLite/PostgreSQL on a backend.",
+      complexity: "SQL logic: filter early, join on indexed keys, aggregate only needed rows, and inspect query plans for large tables."
+    };
+  }
+
+  return {
+    stdout: "Free hosted mode cannot execute this language directly in the browser.",
+    stderr: `${language.toUpperCase()} needs a secure backend compiler/runtime. Locally, Aura AI can run it when Python/GCC/G++/JDK are installed. Online, use a safe code-runner service such as Judge0 or a containerized backend.`,
+    complexity: "Still write the logic first, then estimate complexity from loops, recursion, data structures, and input size."
+  };
 }
 
 function renderQuickPrompts() {
