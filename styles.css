@@ -447,6 +447,23 @@ textarea:focus {
   margin-bottom: 0;
 }
 
+.section-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-row select {
+  width: min(220px, 100%);
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -513,10 +530,41 @@ textarea:focus {
   min-height: 212px;
 }
 
+.track-topline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.track-topline span {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
 .track-card ul {
   margin: 12px 0 0;
   padding-left: 18px;
   color: var(--muted);
+}
+
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 14px;
+  color: var(--blue);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.resource-link:hover {
+  text-decoration: underline;
 }
 
 .chat-panel {
@@ -565,6 +613,26 @@ textarea:focus {
   align-self: start;
 }
 
+.quick-prompts {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.quick-prompts button {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text);
+  text-align: left;
+  background: #07101c;
+}
+
+.quick-prompts button:hover {
+  border-color: var(--blue);
+}
+
 .terminal-panel {
   overflow: hidden;
   background: #05070d;
@@ -610,6 +678,28 @@ textarea:focus {
   max-width: 820px;
 }
 
+.score-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #07101c;
+}
+
+.score-card span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.score-card strong {
+  color: var(--gold);
+}
+
 #quizQuestion {
   font-size: 22px;
   color: var(--text);
@@ -635,6 +725,11 @@ textarea:focus {
 .quiz-options button.wrong {
   border-color: var(--danger);
   background: rgba(255, 123, 114, .12);
+}
+
+.quiz-options button:disabled {
+  cursor: default;
+  opacity: .86;
 }
 
 .quiz-feedback {
@@ -679,6 +774,11 @@ textarea:focus {
   .career-layout,
   .admin-grid {
     grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 

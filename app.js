@@ -1,81 +1,219 @@
 const tracks = [
   {
-    title: "Programming Foundations",
+    title: "Python",
     level: "fresher",
-    summary: "Python, C, C++, Java, DSA, OOP, debugging, and interview-ready problem solving.",
-    modules: ["Python basics to OOP", "C memory model", "Java collections", "DSA practice"]
+    topic: "programming",
+    summary: "Start from syntax and variables, then move into functions, OOP, files, errors, modules, DSA, and projects.",
+    modules: ["Basics", "Control flow", "Functions", "OOP", "Data structures", "File handling", "Mini projects"],
+    w3: "https://www.w3schools.com/python/"
   },
   {
-    title: "SQL and Databases",
+    title: "C",
     level: "fresher",
-    summary: "Queries, joins, normalization, transactions, indexing, and analytics SQL.",
-    modules: ["SELECT to window functions", "Schema design", "Indexes", "Query tuning"]
+    topic: "programming",
+    summary: "Build strong fundamentals with memory, pointers, arrays, strings, structs, and compiled programming.",
+    modules: ["Syntax", "Loops", "Arrays", "Pointers", "Strings", "Structs", "Memory"],
+    w3: "https://www.w3schools.com/c/"
+  },
+  {
+    title: "C++",
+    level: "fresher",
+    topic: "programming",
+    summary: "Learn OOP, STL, vectors, maps, classes, templates, and competitive-style problem solving.",
+    modules: ["Syntax", "Classes", "Inheritance", "STL", "Vectors", "Maps", "Algorithms"],
+    w3: "https://www.w3schools.com/cpp/"
+  },
+  {
+    title: "Java",
+    level: "fresher",
+    topic: "programming",
+    summary: "Move from Java basics to OOP, collections, exceptions, streams, JDBC, and backend readiness.",
+    modules: ["Syntax", "OOP", "Collections", "Exceptions", "Streams", "JDBC", "Spring direction"],
+    w3: "https://www.w3schools.com/java/"
+  },
+  {
+    title: "SQL",
+    level: "fresher",
+    topic: "programming",
+    summary: "Master queries, joins, grouping, subqueries, constraints, indexes, and interview-ready database thinking.",
+    modules: ["SELECT", "WHERE", "JOIN", "GROUP BY", "HAVING", "Subqueries", "Indexes"],
+    w3: "https://www.w3schools.com/sql/"
   },
   {
     title: "Cloud Engineering",
     level: "experienced",
-    summary: "AWS, Azure, and GCP fundamentals with deployment, IAM, networking, and cost control.",
-    modules: ["IAM", "VPC networking", "Compute", "Serverless", "Observability"]
+    topic: "cloud",
+    summary: "AWS, Azure, and GCP fundamentals with deployment, IAM, networking, serverless, logging, and cost control.",
+    modules: ["IAM", "VPC networking", "Compute", "Storage", "Serverless", "Observability"],
+    w3: "https://www.w3schools.com/aws/"
   },
   {
     title: "Cybersecurity",
     level: "experienced",
+    topic: "security",
     summary: "SOC workflows, OWASP, threat modeling, IAM security, SIEM basics, and incident response.",
-    modules: ["OWASP Top 10", "SIEM alerts", "Cloud security", "Incident playbooks"]
+    modules: ["Networking", "Linux", "OWASP", "SIEM", "IAM", "Incident response"],
+    w3: "https://www.w3schools.com/cybersecurity/"
   },
   {
     title: "DevOps and Platform Engineering",
     level: "experienced",
+    topic: "devops",
     summary: "CI/CD, containers, Kubernetes, Terraform, developer portals, SRE, and release automation.",
-    modules: ["Docker", "Kubernetes", "Terraform", "GitHub Actions", "Backstage"]
+    modules: ["Git", "Docker", "CI/CD", "Kubernetes", "Terraform", "Observability"],
+    w3: "https://www.w3schools.com/git/"
   },
   {
     title: "Data Science",
     level: "fresher",
-    summary: "Python, NumPy, pandas, statistics, ML fundamentals, model evaluation, and portfolio projects.",
-    modules: ["pandas", "EDA", "ML basics", "Model metrics", "Portfolio notebooks"]
+    topic: "data",
+    summary: "Python, statistics, NumPy, pandas, visualization, ML fundamentals, evaluation, and portfolio projects.",
+    modules: ["Python", "Statistics", "NumPy", "pandas", "Visualization", "ML basics"],
+    w3: "https://www.w3schools.com/datascience/"
   }
 ];
 
 const topics = [
   "Python DSA",
+  "C pointers",
+  "C++ STL",
+  "Java OOP",
+  "SQL joins",
   "Cloud IAM",
   "Kubernetes",
-  "SOC Analyst",
+  "SOC analyst",
   "Terraform",
-  "SQL Joins",
-  "Java OOP",
-  "MLOps",
-  "OWASP",
-  "System Design"
+  "MLOps"
 ];
 
-const quizzes = [
-  {
-    question: "Which Python data type is best for key-value lookups?",
-    options: ["list", "tuple", "dict", "set"],
-    answer: "dict",
-    reason: "A dictionary maps keys to values and gives fast average-case lookups."
-  },
-  {
-    question: "What does CI/CD mainly improve?",
-    options: ["Manual deployment", "Automated build and release flow", "Password rotation only", "Database storage"],
-    answer: "Automated build and release flow",
-    reason: "CI/CD automates integration, testing, delivery, and deployment steps."
-  },
-  {
-    question: "Which SQL clause filters grouped aggregate results?",
-    options: ["WHERE", "HAVING", "ORDER BY", "LIMIT"],
-    answer: "HAVING",
-    reason: "HAVING filters after GROUP BY aggregation has been calculated."
-  },
-  {
-    question: "In cloud security, least privilege means:",
-    options: ["Give admin to everyone", "Grant only required permissions", "Disable logging", "Use one shared account"],
-    answer: "Grant only required permissions",
-    reason: "Least privilege reduces blast radius by granting only the access needed."
-  }
-];
+const quizzes = {
+  python: [
+    {
+      question: "Which Python data type is best for key-value lookups?",
+      options: ["list", "tuple", "dict", "set"],
+      answer: "dict",
+      reason: "A dictionary maps keys to values and gives fast average-case lookups."
+    },
+    {
+      question: "What is the time complexity of checking whether a key exists in a Python dict on average?",
+      options: ["O(1)", "O(n)", "O(log n)", "O(n^2)"],
+      answer: "O(1)",
+      reason: "Python dictionaries are hash-table based, so average lookup is constant time."
+    }
+  ],
+  c: [
+    {
+      question: "What does a pointer store in C?",
+      options: ["A memory address", "Only an integer", "A loop count", "A compiler command"],
+      answer: "A memory address",
+      reason: "Pointers store addresses, which lets C work directly with memory."
+    },
+    {
+      question: "Which function prints output in C?",
+      options: ["cout", "printf", "println", "echo"],
+      answer: "printf",
+      reason: "printf is the standard formatted output function from stdio.h."
+    }
+  ],
+  cpp: [
+    {
+      question: "Which C++ container gives dynamic array behavior?",
+      options: ["vector", "stack only", "struct", "namespace"],
+      answer: "vector",
+      reason: "std::vector stores elements contiguously and grows dynamically."
+    },
+    {
+      question: "Which library contains many C++ containers like vector and map?",
+      options: ["STL", "JVM", "NumPy", "DOM"],
+      answer: "STL",
+      reason: "The Standard Template Library provides containers, iterators, and algorithms."
+    }
+  ],
+  java: [
+    {
+      question: "Which Java concept bundles data and methods together?",
+      options: ["Class", "Cloud", "Index", "Pointer arithmetic"],
+      answer: "Class",
+      reason: "A class defines fields and methods for objects."
+    },
+    {
+      question: "Which Java collection stores unique values?",
+      options: ["ArrayList", "HashSet", "String", "Scanner"],
+      answer: "HashSet",
+      reason: "HashSet stores unique elements and gives fast average contains checks."
+    }
+  ],
+  sql: [
+    {
+      question: "Which SQL clause filters grouped aggregate results?",
+      options: ["WHERE", "HAVING", "ORDER BY", "LIMIT"],
+      answer: "HAVING",
+      reason: "HAVING filters after GROUP BY aggregation has been calculated."
+    },
+    {
+      question: "Which SQL command combines rows from two tables using related columns?",
+      options: ["JOIN", "DROP", "TRUNCATE", "COMMIT"],
+      answer: "JOIN",
+      reason: "JOIN combines related rows, commonly through primary and foreign keys."
+    }
+  ],
+  cloud: [
+    {
+      question: "In cloud security, least privilege means:",
+      options: ["Give admin to everyone", "Grant only required permissions", "Disable logging", "Use one shared account"],
+      answer: "Grant only required permissions",
+      reason: "Least privilege reduces blast radius by granting only the access needed."
+    },
+    {
+      question: "Which cloud topic controls who can access what?",
+      options: ["IAM", "CSS", "HTML", "DNS cache only"],
+      answer: "IAM",
+      reason: "Identity and Access Management defines identities, roles, permissions, and policies."
+    }
+  ],
+  security: [
+    {
+      question: "What does a SIEM mainly help with?",
+      options: ["Security log monitoring", "Image editing", "Mobile charging", "CSS layout"],
+      answer: "Security log monitoring",
+      reason: "SIEM tools collect and correlate security events for detection and response."
+    },
+    {
+      question: "Which list is widely used for web app security risks?",
+      options: ["OWASP Top 10", "HTML colors", "ASCII table", "HTTP fonts"],
+      answer: "OWASP Top 10",
+      reason: "OWASP Top 10 summarizes common and critical web application security risks."
+    }
+  ],
+  devops: [
+    {
+      question: "What does CI/CD mainly improve?",
+      options: ["Manual deployment", "Automated build and release flow", "Password rotation only", "Database storage"],
+      answer: "Automated build and release flow",
+      reason: "CI/CD automates integration, testing, delivery, and deployment steps."
+    },
+    {
+      question: "Which tool is commonly used for container orchestration?",
+      options: ["Kubernetes", "Photoshop", "Excel formula", "SMTP"],
+      answer: "Kubernetes",
+      reason: "Kubernetes schedules and manages containerized workloads."
+    }
+  ],
+  data: [
+    {
+      question: "Which Python library is commonly used for tabular data analysis?",
+      options: ["pandas", "Spring", "Terraform", "Nginx"],
+      answer: "pandas",
+      reason: "pandas provides DataFrame structures for tabular data analysis."
+    },
+    {
+      question: "What should you check to avoid overfitting?",
+      options: ["Validation performance", "Only training score", "File name length", "Button color"],
+      answer: "Validation performance",
+      reason: "Validation results show whether a model generalizes beyond training data."
+    }
+  ]
+};
 
 const codeExamples = {
   javascript: `const skills = ["Python", "SQL", "Cloud", "DevOps"];
@@ -97,6 +235,7 @@ using namespace std;
 int main() {
     vector<string> skills = {"DSA", "OOP", "STL"};
     for (const auto& skill : skills) cout << skill << endl;
+    return 0;
 }`,
   java: `class Main {
     public static void main(String[] args) {
@@ -138,6 +277,7 @@ const careerMap = {
   }
 };
 
+const quizState = {};
 let currentQuiz = 0;
 let sessionRole = localStorage.getItem("auraRole") || "";
 
@@ -177,9 +317,9 @@ function renderDashboard() {
   const recommendationList = $("#recommendationList");
   recommendationList.innerHTML = "";
   [
-    ["Start Python + SQL sprint", "Best for freshers targeting software, data, and analyst roles."],
-    ["Build one cloud deployment", "Host a portfolio app with IAM, logs, and cost alerts."],
-    ["Practice interview quizzes", "Mix DSA, OS, DBMS, cloud, and security fundamentals."]
+    ["Choose a technology in AI Assistant", "Tell Aura what you want to learn and it will suggest path, projects, quiz, and certification."],
+    ["Practice in Code Labs", "Run code, inspect output, and read time/space complexity suggestions."],
+    ["Take topic quizzes", "Select Python, C, C++, Java, SQL, cloud, security, DevOps, or data science and earn marks."]
   ].forEach(([title, text]) => {
     recommendationList.insertAdjacentHTML("beforeend", `<article><h4>${title}</h4><p>${text}</p></article>`);
   });
@@ -189,12 +329,22 @@ function renderDashboard() {
 
 function renderTracks() {
   const level = $("#levelFilter").value;
-  const visibleTracks = tracks.filter((track) => level === "all" || track.level === level);
+  const topic = $("#topicFilter").value;
+  const visibleTracks = tracks.filter((track) => {
+    const levelMatch = level === "all" || track.level === level;
+    const topicMatch = topic === "all" || track.topic === topic;
+    return levelMatch && topicMatch;
+  });
   $("#trackGrid").innerHTML = visibleTracks.map((track) => `
     <article class="track-card">
+      <div class="track-topline">
+        <span>${track.level}</span>
+        <span>${track.topic}</span>
+      </div>
       <h4>${track.title}</h4>
       <p>${track.summary}</p>
       <ul>${track.modules.map((module) => `<li>${module}</li>`).join("")}</ul>
+      <a class="resource-link" href="${track.w3}" target="_blank" rel="noreferrer">Open W3Schools basics</a>
     </article>
   `).join("");
 }
@@ -207,35 +357,92 @@ function addMessage(type, text) {
   message.scrollIntoView({ behavior: "smooth", block: "end" });
 }
 
+function detectTechnology(prompt) {
+  const lower = prompt.toLowerCase();
+  if (lower.includes("python")) return "Python";
+  if (lower.includes("c++") || lower.includes("cpp")) return "C++";
+  if (lower.includes("java")) return "Java";
+  if (lower.match(/\bc\b/) || lower.includes("pointer")) return "C";
+  if (lower.includes("sql") || lower.includes("database")) return "SQL";
+  if (lower.includes("cloud") || lower.includes("aws") || lower.includes("azure") || lower.includes("gcp")) return "Cloud Engineering";
+  if (lower.includes("security") || lower.includes("cyber") || lower.includes("soc")) return "Cybersecurity";
+  if (lower.includes("devops") || lower.includes("platform") || lower.includes("kubernetes") || lower.includes("terraform")) return "DevOps and Platform Engineering";
+  if (lower.includes("data") || lower.includes("machine learning") || lower.includes("ml")) return "Data Science";
+  return "";
+}
+
 function assistantReply(prompt) {
   const lower = prompt.toLowerCase();
+  const technology = detectTechnology(prompt);
+
+  if (lower.includes("complexity") || lower.includes("best logic") || lower.includes("optimize")) {
+    return "Best logic rule: first choose the right data structure. For lookups use hash maps/sets, for sorted arrays use two pointers or binary search, for repeated subproblems use dynamic programming. Always explain time complexity and space complexity after writing code.";
+  }
+
+  if (technology) {
+    const track = tracks.find((item) => item.title === technology || item.title.startsWith(technology));
+    const basics = track ? `Start basics here: ${track.w3}` : "Start with fundamentals, then projects.";
+    return `${technology} path: learn basics, practice small examples, build one project, then take quizzes. ${basics} After each code problem, I suggest writing the logic, expected output, time complexity, and space complexity.`;
+  }
+
   if (lower.includes("cert")) {
     return "For high-package roles, choose certifications that prove job-ready skill: AWS Solutions Architect for cloud, CKA for Kubernetes/platform, Security+ for security foundations, and a strong GitHub portfolio beside any certificate.";
   }
-  if (lower.includes("python") || lower.includes("java") || lower.includes("c++") || lower.includes("sql")) {
-    return "Start with fundamentals, then build: syntax, memory/model concepts, OOP, data structures, SQL joins, and one real project. I can turn this into a 30-day plan with quizzes and code labs.";
-  }
-  if (lower.includes("devops") || lower.includes("platform")) {
-    return "DevOps and platform engineering should focus on Linux, Git, CI/CD, Docker, Kubernetes, Terraform, observability, and developer experience. A strong project is a self-service deployment portal or automated cloud environment.";
-  }
-  if (lower.includes("security") || lower.includes("cyber")) {
-    return "Cybersecurity learners should cover networking, Linux, IAM, OWASP, SIEM workflows, incident response, and cloud security. For freshers, pair Security+ style knowledge with hands-on labs.";
-  }
-  if (lower.includes("data")) {
-    return "For data science, build Python, statistics, SQL, pandas, visualization, machine learning basics, and model evaluation. Recruiters like clear notebooks, clean storytelling, and deployed mini-projects.";
-  }
-  return "I can guide you by role and experience. Tell me your target role, current level, and time per day, and I will recommend a learning path, projects, certifications, and interview practice.";
+
+  return "Tell me the technology you want to learn: Python, C, C++, Java, SQL, cloud, cybersecurity, DevOps/platform engineering, or data science. I will suggest a pathway, W3Schools basics, practice code, quizzes, projects, and complexity guidance.";
+}
+
+function activeQuizList() {
+  return quizzes[$("#quizTopicSelect").value] || quizzes.python;
+}
+
+function getQuizTopicState() {
+  const topic = $("#quizTopicSelect").value;
+  if (!quizState[topic]) quizState[topic] = { correct: 0, attempted: 0, answeredQuestions: new Set() };
+  return quizState[topic];
+}
+
+function gradeFromPercent(percent) {
+  if (percent >= 90) return "A+";
+  if (percent >= 80) return "A";
+  if (percent >= 70) return "B";
+  if (percent >= 60) return "C";
+  if (percent >= 40) return "D";
+  return "Needs practice";
+}
+
+function updateQuizScore() {
+  const state = getQuizTopicState();
+  const percent = state.attempted ? Math.round((state.correct / state.attempted) * 100) : 0;
+  $("#quizMarks").textContent = `Marks: ${state.correct} / ${state.attempted}`;
+  $("#quizGrade").textContent = state.attempted ? `Grade: ${gradeFromPercent(percent)} (${percent}%)` : "Grade: Start";
 }
 
 function renderQuiz() {
-  const quiz = quizzes[currentQuiz];
+  const list = activeQuizList();
+  currentQuiz = currentQuiz % list.length;
+  const quiz = list[currentQuiz];
   $("#quizQuestion").textContent = quiz.question;
   $("#quizFeedback").textContent = "";
   $("#quizOptions").innerHTML = quiz.options.map((option) => `<button type="button">${option}</button>`).join("");
+  updateQuizScore();
+
   $$("#quizOptions button").forEach((button) => {
     button.addEventListener("click", () => {
+      const state = getQuizTopicState();
+      const questionKey = `${$("#quizTopicSelect").value}-${currentQuiz}`;
       const isCorrect = button.textContent === quiz.answer;
-      button.classList.add(isCorrect ? "correct" : "wrong");
+      $$("#quizOptions button").forEach((optionButton) => {
+        optionButton.disabled = true;
+        optionButton.classList.toggle("correct", optionButton.textContent === quiz.answer);
+      });
+      if (!isCorrect) button.classList.add("wrong");
+      if (!state.answeredQuestions.has(questionKey)) {
+        state.attempted += 1;
+        if (isCorrect) state.correct += 1;
+        state.answeredQuestions.add(questionKey);
+      }
+      updateQuizScore();
       $("#quizFeedback").textContent = isCorrect ? `Correct. ${quiz.reason}` : `Not quite. ${quiz.reason}`;
     });
   });
@@ -249,11 +456,11 @@ function renderCareer() {
   $("#careerOutput").innerHTML = `
     <article>
       <h4>Skills to prioritize</h4>
-      <p>${skills.join(" • ")}</p>
+      <p>${skills.join(" - ")}</p>
     </article>
     <article>
       <h4>Certifications with hiring signal</h4>
-      <p>${roadmap.certs.join(" • ")}</p>
+      <p>${roadmap.certs.join(" - ")}</p>
     </article>
     <article>
       <h4>Package-focused strategy</h4>
@@ -262,27 +469,46 @@ function renderCareer() {
   `;
 }
 
-function runCode() {
+async function runCode() {
   const language = $("#languageSelect").value;
   const source = $("#codeInput").value;
   const output = $("#codeOutput");
+  $("#runCodeButton").disabled = true;
+  output.textContent = "Running code...";
 
-  if (language !== "javascript") {
-    output.textContent = `Aura can explain ${language.toUpperCase()} now. To execute this language in production, connect a secure sandbox backend such as Docker, Judge0, or a private runner.\n\nCode review:\n${source}`;
-    return;
-  }
-
-  const logs = [];
-  const originalLog = console.log;
-  console.log = (...args) => logs.push(args.join(" "));
   try {
-    Function(`"use strict";\n${source}`)();
-    output.textContent = logs.join("\n") || "Code ran successfully with no console output.";
+    const response = await fetch("/api/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ language, source })
+    });
+    const result = await response.json();
+    const stdout = result.stdout ? `Output:\n${result.stdout.trim()}` : "Output:\n(no output)";
+    const stderr = result.stderr ? `\n\nNotes / errors:\n${result.stderr.trim()}` : "";
+    const complexity = result.complexity ? `\n\nLogic and complexity:\n${result.complexity}` : "";
+    output.textContent = `${stdout}${stderr}${complexity}`;
   } catch (error) {
-    output.textContent = error.message;
+    output.textContent = `Runner error: ${error.message}`;
   } finally {
-    console.log = originalLog;
+    $("#runCodeButton").disabled = false;
   }
+}
+
+function renderQuickPrompts() {
+  const prompts = [
+    "I am fresher. Should I learn Python or Java?",
+    "Give me a DevOps roadmap with certifications.",
+    "Explain SQL joins with quiz practice.",
+    "Suggest best logic and complexity for arrays.",
+    "How do I start cybersecurity?"
+  ];
+  $("#quickPrompts").innerHTML = prompts.map((prompt) => `<button type="button">${prompt}</button>`).join("");
+  $$("#quickPrompts button").forEach((button) => {
+    button.addEventListener("click", () => {
+      $("#promptInput").value = button.textContent;
+      $("#promptForm").requestSubmit();
+    });
+  });
 }
 
 $("#loginForm").addEventListener("submit", (event) => {
@@ -306,12 +532,17 @@ $$(".nav-item").forEach((item) => item.addEventListener("click", () => showView(
 $$("[data-jump]").forEach((item) => item.addEventListener("click", () => showView(item.dataset.jump)));
 
 $("#levelFilter").addEventListener("change", renderTracks);
+$("#topicFilter").addEventListener("change", renderTracks);
 $("#languageSelect").addEventListener("change", (event) => {
   $("#codeInput").value = codeExamples[event.target.value];
 });
 $("#runCodeButton").addEventListener("click", runCode);
+$("#quizTopicSelect").addEventListener("change", () => {
+  currentQuiz = 0;
+  renderQuiz();
+});
 $("#nextQuizButton").addEventListener("click", () => {
-  currentQuiz = (currentQuiz + 1) % quizzes.length;
+  currentQuiz = (currentQuiz + 1) % activeQuizList().length;
   renderQuiz();
 });
 $("#careerButton").addEventListener("click", renderCareer);
@@ -325,15 +556,16 @@ $("#promptForm").addEventListener("submit", (event) => {
   if (!prompt) return;
   addMessage("user", prompt);
   input.value = "";
-  setTimeout(() => addMessage("ai", assistantReply(prompt)), 260);
+  setTimeout(() => addMessage("ai", assistantReply(prompt)), 220);
 });
 
 renderDashboard();
 renderTracks();
 renderQuiz();
 renderCareer();
+renderQuickPrompts();
 $("#codeInput").value = codeExamples.javascript;
-addMessage("ai", "Hi, I am Aura AI. Tell me your experience level and target role, and I will shape a learning path for you.");
+addMessage("ai", "Hi, I am Aura AI. Tell me what technology you want to learn, and I will give you a pathway, W3Schools basics, practice, quizzes, projects, and complexity guidance.");
 
 if (sessionRole) {
   signIn(sessionRole);

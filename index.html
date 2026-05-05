@@ -139,12 +139,25 @@
 
           <section class="view" id="learnView">
             <div class="section-head">
-              <h3>Learning Tracks</h3>
-              <select id="levelFilter" aria-label="Filter by level">
-                <option value="all">All levels</option>
-                <option value="fresher">Fresher</option>
-                <option value="experienced">Experienced</option>
-              </select>
+              <div>
+                <h3>Learning Pathways</h3>
+                <p class="section-note">Separate coding-language paths include W3Schools references from basics onward.</p>
+              </div>
+              <div class="filter-row">
+                <select id="levelFilter" aria-label="Filter by level">
+                  <option value="all">All levels</option>
+                  <option value="fresher">Fresher</option>
+                  <option value="experienced">Experienced</option>
+                </select>
+                <select id="topicFilter" aria-label="Filter by topic">
+                  <option value="all">All topics</option>
+                  <option value="programming">Programming languages</option>
+                  <option value="cloud">Cloud</option>
+                  <option value="security">Cybersecurity</option>
+                  <option value="devops">DevOps</option>
+                  <option value="data">Data science</option>
+                </select>
+              </div>
             </div>
             <div class="track-grid" id="trackGrid"></div>
           </section>
@@ -154,16 +167,16 @@
               <section class="chat-panel">
                 <div class="messages" id="messages" aria-live="polite"></div>
                 <form class="prompt-bar" id="promptForm">
-                  <input id="promptInput" type="text" placeholder="Ask Aura AI about Python, AWS, DevOps, security, SQL..." />
+                  <input id="promptInput" type="text" placeholder="Tell Aura AI what technology you want to learn..." />
                   <button type="submit">Ask</button>
                 </form>
               </section>
               <aside class="panel context-panel">
-                <h3>AI Backend Plan</h3>
+                <h3>AI Learning Chatbot</h3>
                 <p>
-                  The UI is wired through one assistant service, ready to connect to Grok, OpenAI, Gemini, or your own
-                  RAG backend.
+                  Ask what to learn, request a roadmap, paste code, or ask for logic with time and space complexity.
                 </p>
+                <div class="quick-prompts" id="quickPrompts"></div>
                 <div class="integration-stack">
                   <span>API Gateway</span>
                   <span>LLM Router</span>
@@ -181,16 +194,16 @@
                 <div class="section-head">
                   <h3>Code Runner</h3>
                   <select id="languageSelect" aria-label="Programming language">
-                    <option value="javascript">JavaScript runnable</option>
-                    <option value="python">Python lesson</option>
-                    <option value="c">C lesson</option>
-                    <option value="cpp">C++ lesson</option>
-                    <option value="java">Java lesson</option>
-                    <option value="sql">SQL lesson</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="c">C</option>
+                    <option value="cpp">C++</option>
+                    <option value="java">Java</option>
+                    <option value="sql">SQL</option>
                   </select>
                 </div>
                 <textarea id="codeInput" spellcheck="false"></textarea>
-                <button class="primary-action compact-button" id="runCodeButton">Run / Explain</button>
+                <button class="primary-action compact-button" id="runCodeButton">Run Code</button>
               </section>
               <section class="terminal-panel" aria-live="polite">
                 <div class="terminal-head">
@@ -204,8 +217,28 @@
           <section class="view" id="quizView">
             <section class="panel quiz-panel">
               <div class="section-head">
-                <h3>Adaptive Quiz</h3>
-                <button class="ghost-action inline" id="nextQuizButton">Next question</button>
+                <div>
+                  <h3>Adaptive Quiz</h3>
+                  <p class="section-note">Choose a topic, answer questions, and get marks with a grade.</p>
+                </div>
+                <div class="filter-row">
+                  <select id="quizTopicSelect" aria-label="Quiz topic">
+                    <option value="python">Python</option>
+                    <option value="c">C</option>
+                    <option value="cpp">C++</option>
+                    <option value="java">Java</option>
+                    <option value="sql">SQL</option>
+                    <option value="cloud">Cloud</option>
+                    <option value="security">Cybersecurity</option>
+                    <option value="devops">DevOps</option>
+                    <option value="data">Data Science</option>
+                  </select>
+                  <button class="ghost-action inline" id="nextQuizButton">Next question</button>
+                </div>
+              </div>
+              <div class="score-card">
+                <span id="quizMarks">Marks: 0 / 0</span>
+                <strong id="quizGrade">Grade: Start</strong>
               </div>
               <p id="quizQuestion"></p>
               <div id="quizOptions" class="quiz-options"></div>
