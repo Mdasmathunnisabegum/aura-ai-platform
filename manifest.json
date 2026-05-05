@@ -1,0 +1,16 @@
+{
+  "name": "Aura AI",
+  "short_name": "Aura AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080d17",
+  "theme_color": "#080d17",
+  "description": "AI learning platform for modern technology careers.",
+  "icons": [
+    {
+      "src": "assets/aura-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

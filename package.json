@@ -1,0 +1,21 @@
+{
+  "name": "aura-ai-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aura AI learning and career guidance platform prototype.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ai",
+    "learning",
+    "programming",
+    "cloud",
+    "cybersecurity",
+    "devops",
+    "data-science"
+  ],
+  "author": "",
+  "license": "UNLICENSED"
+}

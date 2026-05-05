@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aura AI is an AI learning platform for programming, cloud, cybersecurity, DevOps, platform engineering, and data science."
+    />
+    <meta name="theme-color" content="#080d17" />
+    <title>Aura AI</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/aura-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-view" id="authView" aria-label="Aura AI login">
+        <div class="star-field" aria-hidden="true"></div>
+        <div class="auth-panel">
+          <div class="brand-lockup">
+            <img src="assets/aura-logo.svg" alt="Aura AI logo" class="brand-mark" />
+            <div>
+              <p class="eyebrow">Technical learning assistant</p>
+              <h1>Aura AI</h1>
+            </div>
+          </div>
+          <p class="auth-copy">
+            Learn programming, cloud, cybersecurity, DevOps, platform engineering, and data science with guided practice,
+            quizzes, code labs, and role-aware career planning.
+          </p>
+          <form class="login-form" id="loginForm">
+            <label>
+              Email
+              <input id="emailInput" type="email" autocomplete="email" placeholder="admin@aura.ai" required />
+            </label>
+            <label>
+              Password
+              <input id="passwordInput" type="password" autocomplete="current-password" placeholder="aura-admin" required />
+            </label>
+            <div class="role-grid" role="radiogroup" aria-label="Login role">
+              <label class="role-option">
+                <input type="radio" name="role" value="student" checked />
+                <span>User</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="admin" />
+                <span>Admin</span>
+              </label>
+            </div>
+            <button class="primary-action" type="submit">Enter Platform</button>
+          </form>
+          <p class="hint">Demo admin: admin@aura.ai / aura-admin</p>
+        </div>
+      </section>
+
+      <section class="platform-view hidden" id="platformView" aria-label="Aura AI platform">
+        <aside class="sidebar">
+          <div class="brand-lockup compact">
+            <img src="assets/aura-logo.svg" alt="Aura AI logo" class="brand-mark small" />
+            <div>
+              <strong>Aura AI</strong>
+              <span id="activeRoleLabel">Student mode</span>
+            </div>
+          </div>
+          <nav class="nav-list" aria-label="Primary">
+            <button class="nav-item active" data-view="dashboard">Dashboard</button>
+            <button class="nav-item" data-view="learn">Learn</button>
+            <button class="nav-item" data-view="assistant">AI Assistant</button>
+            <button class="nav-item" data-view="labs">Code Labs</button>
+            <button class="nav-item" data-view="quiz">Quizzes</button>
+            <button class="nav-item" data-view="career">Career</button>
+            <button class="nav-item admin-only" data-view="admin">Admin</button>
+          </nav>
+          <button class="ghost-action" id="logoutButton">Log out</button>
+        </aside>
+
+        <div class="content">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Role-aware AI workspace</p>
+              <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <button class="mobile-menu" id="menuButton" aria-label="Toggle navigation">Menu</button>
+          </header>
+
+          <section class="view active" id="dashboardView">
+            <div class="hero-band">
+              <div>
+                <p class="eyebrow">Welcome back</p>
+                <h3>Build the skills recruiters actually screen for.</h3>
+                <p>
+                  Aura AI adapts learning paths for freshers, experienced engineers, cloud aspirants, security analysts,
+                  DevOps teams, and data science learners.
+                </p>
+              </div>
+              <div class="signal-panel">
+                <span>Readiness score</span>
+                <strong id="readinessScore">78%</strong>
+                <div class="meter"><span style="width: 78%"></span></div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <article>
+                <span>Tracks</span>
+                <strong>6</strong>
+                <p>Programming, SQL, Cloud, Security, DevOps, Data Science</p>
+              </article>
+              <article>
+                <span>Practice modes</span>
+                <strong>4</strong>
+                <p>Learn, run, quiz, career guidance</p>
+              </article>
+              <article>
+                <span>AI guidance</span>
+                <strong>24/7</strong>
+                <p>Friendly answers with next-step suggestions</p>
+              </article>
+            </div>
+
+            <div class="split-layout">
+              <section class="panel">
+                <div class="section-head">
+                  <h3>Recommended Next</h3>
+                  <button class="text-button" data-jump="career">Update role</button>
+                </div>
+                <div id="recommendationList" class="recommendation-list"></div>
+              </section>
+              <section class="panel">
+                <div class="section-head">
+                  <h3>Live Topics</h3>
+                  <span class="status-pill">AI curated</span>
+                </div>
+                <div class="topic-cloud" id="topicCloud"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="learnView">
+            <div class="section-head">
+              <h3>Learning Tracks</h3>
+              <select id="levelFilter" aria-label="Filter by level">
+                <option value="all">All levels</option>
+                <option value="fresher">Fresher</option>
+                <option value="experienced">Experienced</option>
+              </select>
+            </div>
+            <div class="track-grid" id="trackGrid"></div>
+          </section>
+
+          <section class="view" id="assistantView">
+            <div class="assistant-layout">
+              <section class="chat-panel">
+                <div class="messages" id="messages" aria-live="polite"></div>
+                <form class="prompt-bar" id="promptForm">
+                  <input id="promptInput" type="text" placeholder="Ask Aura AI about Python, AWS, DevOps, security, SQL..." />
+                  <button type="submit">Ask</button>
+                </form>
+              </section>
+              <aside class="panel context-panel">
+                <h3>AI Backend Plan</h3>
+                <p>
+                  The UI is wired through one assistant service, ready to connect to Grok, OpenAI, Gemini, or your own
+                  RAG backend.
+                </p>
+                <div class="integration-stack">
+                  <span>API Gateway</span>
+                  <span>LLM Router</span>
+                  <span>Web Search Tool</span>
+                  <span>Vector Knowledge Base</span>
+                  <span>Admin Content Console</span>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view" id="labsView">
+            <div class="code-lab">
+              <section class="panel">
+                <div class="section-head">
+                  <h3>Code Runner</h3>
+                  <select id="languageSelect" aria-label="Programming language">
+                    <option value="javascript">JavaScript runnable</option>
+                    <option value="python">Python lesson</option>
+                    <option value="c">C lesson</option>
+                    <option value="cpp">C++ lesson</option>
+                    <option value="java">Java lesson</option>
+                    <option value="sql">SQL lesson</option>
+                  </select>
+                </div>
+                <textarea id="codeInput" spellcheck="false"></textarea>
+                <button class="primary-action compact-button" id="runCodeButton">Run / Explain</button>
+              </section>
+              <section class="terminal-panel" aria-live="polite">
+                <div class="terminal-head">
+                  <span></span><span></span><span></span>
+                </div>
+                <pre id="codeOutput">Output will appear here.</pre>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="quizView">
+            <section class="panel quiz-panel">
+              <div class="section-head">
+                <h3>Adaptive Quiz</h3>
+                <button class="ghost-action inline" id="nextQuizButton">Next question</button>
+              </div>
+              <p id="quizQuestion"></p>
+              <div id="quizOptions" class="quiz-options"></div>
+              <p id="quizFeedback" class="quiz-feedback"></p>
+            </section>
+          </section>
+
+          <section class="view" id="careerView">
+            <div class="career-layout">
+              <section class="panel">
+                <h3>Profile</h3>
+                <label>
+                  Experience
+                  <select id="experienceSelect">
+                    <option value="fresher">Fresher</option>
+                    <option value="experienced">Experienced</option>
+                  </select>
+                </label>
+                <label>
+                  Target role
+                  <select id="roleSelect">
+                    <option value="software">Software Developer</option>
+                    <option value="cloud">Cloud Engineer</option>
+                    <option value="security">Cybersecurity Analyst</option>
+                    <option value="devops">DevOps / Platform Engineer</option>
+                    <option value="data">Data Scientist</option>
+                  </select>
+                </label>
+                <button class="primary-action compact-button" id="careerButton">Generate roadmap</button>
+              </section>
+              <section class="panel">
+                <h3>Career Roadmap</h3>
+                <div id="careerOutput" class="career-output"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="adminView">
+            <section class="panel admin-panel">
+              <div class="section-head">
+                <h3>Admin Console</h3>
+                <span class="status-pill">Protected demo</span>
+              </div>
+              <div class="admin-grid">
+                <label>
+                  Platform announcement
+                  <textarea id="announcementInput">New AWS, Python DSA, and SOC analyst interview packs are ready.</textarea>
+                </label>
+                <label>
+                  Featured certification
+                  <input id="certInput" value="AWS Certified Solutions Architect - Associate" />
+                </label>
+              </div>
+              <button class="primary-action compact-button" id="saveAdminButton">Save changes</button>
+              <p id="adminFeedback" class="quiz-feedback"></p>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
