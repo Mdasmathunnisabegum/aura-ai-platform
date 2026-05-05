@@ -352,44 +352,127 @@ function renderTracks() {
 function addMessage(type, text) {
   const message = document.createElement("div");
   message.className = `message ${type}`;
-  message.textContent = text;
+  message.innerHTML = formatAssistantText(text);
   $("#messages").appendChild(message);
   message.scrollIntoView({ behavior: "smooth", block: "end" });
 }
 
-function detectTechnology(prompt) {
+function formatAssistantText(text) {
+  const escaped = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return escaped
+    .replace(/\n/g, "<br>")
+    .replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" class="chat-link">$1</a>');
+}
+
+function detectTechnologies(prompt) {
   const lower = prompt.toLowerCase();
-  if (lower.includes("python")) return "Python";
-  if (lower.includes("c++") || lower.includes("cpp")) return "C++";
-  if (lower.includes("java")) return "Java";
-  if (lower.match(/\bc\b/) || lower.includes("pointer")) return "C";
-  if (lower.includes("sql") || lower.includes("database")) return "SQL";
-  if (lower.includes("cloud") || lower.includes("aws") || lower.includes("azure") || lower.includes("gcp")) return "Cloud Engineering";
-  if (lower.includes("security") || lower.includes("cyber") || lower.includes("soc")) return "Cybersecurity";
-  if (lower.includes("devops") || lower.includes("platform") || lower.includes("kubernetes") || lower.includes("terraform")) return "DevOps and Platform Engineering";
-  if (lower.includes("data") || lower.includes("machine learning") || lower.includes("ml")) return "Data Science";
+  const matches = [];
+  const checks = [
+    ["Python", /\bpython\b/],
+    ["C++", /\bc\+\+\b|\bcpp\b/],
+    ["Java", /\bjava\b/],
+    ["C", /\bc\b|\bpointer\b/],
+    ["SQL", /\bsql\b|\bdatabase\b|\bquery\b/],
+    ["Cloud Engineering", /\bcloud\b|\baws\b|\bazure\b|\bgcp\b/],
+    ["Cybersecurity", /\bsecurity\b|\bcyber\b|\bsoc\b|\bowasp\b/],
+    ["DevOps and Platform Engineering", /\bdevops\b|\bplatform\b|\bkubernetes\b|\bterraform\b|\bdocker\b|\bci\/cd\b/],
+    ["Data Science", /\bdata science\b|\bmachine learning\b|\bml\b|\bpandas\b|\bmodel\b/]
+  ];
+
+  checks.forEach(([name, regex]) => {
+    if (regex.test(lower) && !matches.includes(name)) matches.push(name);
+  });
+  return matches;
+}
+
+function getTrackByTitle(title) {
+  return tracks.find((item) => item.title === title || item.title.startsWith(title));
+}
+
+function experienceLabel(prompt) {
+  const lower = prompt.toLowerCase();
+  if (lower.includes("fresher") || lower.includes("beginner") || lower.includes("start")) return "fresher";
+  if (lower.includes("experienced") || lower.includes("working") || lower.includes("job")) return "experienced";
   return "";
+}
+
+function compareTechnologies(technologies, prompt) {
+  const level = experienceLabel(prompt);
+  const names = technologies.join(" and ");
+  const fresherAdvice = level === "fresher" ? "Since you are a fresher, choose the one that helps you build projects quickly and clear interviews confidently." : "Choose based on your target role and the projects you want to show.";
+
+  if (technologies.includes("Python") && technologies.includes("Java")) {
+    return `Good question. ${fresherAdvice}\n\nMy suggestion: start with Python first if you want faster confidence, data science, automation, AI, or quick projects. Choose Java first if your target is backend development, enterprise jobs, Android direction, or strong OOP interview preparation.\n\nBest path for a fresher:\n1. Learn Python basics for 2 weeks: variables, loops, functions, lists, dicts, files.\n2. Practice DSA logic in Python for 4 weeks: arrays, strings, hashing, recursion.\n3. Then learn Java OOP and collections for job interviews.\n\nSo the best answer is: Python first, Java next. That gives you speed plus job-ready depth.\n\nPython basics: https://www.w3schools.com/python/\nJava basics: https://www.w3schools.com/java/`;
+  }
+
+  return `You are comparing ${names}. I would decide by goal:\n\nIf you want quick projects and AI/data work, pick Python. If you want backend enterprise jobs, pick Java. If you want system-level understanding, pick C or C++. If you want analyst/backend database roles, pick SQL.\n\nTell me your target role and daily study time, and I will turn this into a week-by-week plan.`;
+}
+
+function technologyRoadmap(technology, prompt) {
+  const track = getTrackByTitle(technology);
+  const level = experienceLabel(prompt);
+  const modules = track ? track.modules.join(" -> ") : "Basics -> practice -> project -> quiz -> interview prep";
+  const basics = track ? track.w3 : "";
+  const levelText = level === "experienced"
+    ? "I will keep it practical and project-focused because you already have some background."
+    : "I will keep it beginner-friendly and build confidence step by step.";
+
+  const projects = {
+    Python: "Build a marks calculator, file organizer, quiz app, and small API project.",
+    C: "Build a calculator, student record system, string utility, and pointer practice programs.",
+    "C++": "Build a DSA practice toolkit, bank system using OOP, and STL-based problem solutions.",
+    Java: "Build an OOP banking app, collection-based library system, and simple Spring-ready backend design.",
+    SQL: "Build an employee database, sales dashboard queries, and interview joins practice.",
+    "Cloud Engineering": "Deploy a static website, create IAM roles, add logs, and document the architecture.",
+    Cybersecurity: "Create an OWASP checklist, analyze sample logs, and write an incident response report.",
+    "DevOps and Platform Engineering": "Build a CI/CD pipeline, Dockerize an app, and deploy it with infrastructure as code.",
+    "Data Science": "Build an EDA notebook, prediction model, and dashboard-style project story."
+  };
+
+  return `Nice, ${technology} is a strong choice. ${levelText}\n\nLearning path:\n${modules}\n\nPractice plan:\n1. Learn one concept.\n2. Write 3 small programs or exercises.\n3. Run the code and check output.\n4. Write the logic in plain English.\n5. Add time complexity and space complexity.\n\nProject idea:\n${projects[technology] || "Build one practical portfolio project that proves the skill."}\n\nStart basics here: ${basics}`;
+}
+
+function codeHelpResponse(prompt) {
+  const lower = prompt.toLowerCase();
+  if (lower.includes("array") || lower.includes("list")) {
+    return "For array/list problems, the best logic usually starts by asking: do I need order, fast lookup, or pairs?\n\nCommon choices:\n1. One pass for simple counting: O(n) time, O(1) space.\n2. Hash map/set for lookup or duplicates: O(n) time, O(n) space.\n3. Two pointers for sorted arrays: O(n) time, O(1) space.\n4. Binary search for sorted search: O(log n) time, O(1) space.\n\nIf you paste the exact problem, I will suggest the best approach and code.";
+  }
+
+  return "When coding, use this structure:\n\n1. Understand input and output.\n2. Pick the right data structure.\n3. Write simple logic first.\n4. Test with small examples.\n5. Explain time and space complexity.\n\nPaste your code or problem statement and I will help with logic, output, optimization, and complexity.";
 }
 
 function assistantReply(prompt) {
   const lower = prompt.toLowerCase();
-  const technology = detectTechnology(prompt);
+  const technologies = detectTechnologies(prompt);
 
-  if (lower.includes("complexity") || lower.includes("best logic") || lower.includes("optimize")) {
-    return "Best logic rule: first choose the right data structure. For lookups use hash maps/sets, for sorted arrays use two pointers or binary search, for repeated subproblems use dynamic programming. Always explain time complexity and space complexity after writing code.";
+  if (lower.includes("hi") || lower.includes("hello") || lower.includes("hey")) {
+    return "Hey, I am Aura AI. Tell me what you want to learn, your current level, and your goal. I can suggest a learning path, explain concepts, help with code, give quizzes, recommend certifications, and guide you like a friendly mentor.";
   }
 
-  if (technology) {
-    const track = tracks.find((item) => item.title === technology || item.title.startsWith(technology));
-    const basics = track ? `Start basics here: ${track.w3}` : "Start with fundamentals, then projects.";
-    return `${technology} path: learn basics, practice small examples, build one project, then take quizzes. ${basics} After each code problem, I suggest writing the logic, expected output, time complexity, and space complexity.`;
+  if (lower.includes("complexity") || lower.includes("best logic") || lower.includes("optimize") || lower.includes("code")) {
+    return codeHelpResponse(prompt);
+  }
+
+  if (technologies.length > 1 || lower.includes(" or ")) {
+    return compareTechnologies(technologies.length ? technologies : ["Python", "Java"], prompt);
+  }
+
+  if (technologies.length === 1) {
+    return technologyRoadmap(technologies[0], prompt);
   }
 
   if (lower.includes("cert")) {
-    return "For high-package roles, choose certifications that prove job-ready skill: AWS Solutions Architect for cloud, CKA for Kubernetes/platform, Security+ for security foundations, and a strong GitHub portfolio beside any certificate.";
+    return "For better job chances and higher packages, combine certification with proof of work.\n\nStrong certification choices:\nCloud: AWS Solutions Architect Associate, Azure Administrator, Google Associate Cloud Engineer.\nDevOps/platform: CKA, Terraform Associate, AWS DevOps Engineer.\nCybersecurity: Security+, CEH, AWS Security Specialty.\nData: Google Data Analytics, Azure Data Scientist, TensorFlow Developer.\n\nImportant: certificate alone is not enough. Add 2 GitHub projects, a clean resume, and interview practice.";
   }
 
-  return "Tell me the technology you want to learn: Python, C, C++, Java, SQL, cloud, cybersecurity, DevOps/platform engineering, or data science. I will suggest a pathway, W3Schools basics, practice code, quizzes, projects, and complexity guidance.";
+  if (lower.includes("roadmap") || lower.includes("learn") || lower.includes("study")) {
+    return "I can build your roadmap. Tell me three things: technology, experience level, and daily study time.\n\nExample: I am fresher, I want cloud, I can study 2 hours daily.\n\nThen I will give you a step-by-step plan with basics, practice, projects, quizzes, certifications, and interview preparation.";
+  }
+
+  return "I can help with that. To give the best answer, tell me your target technology or role. You can ask things like:\n\nShould I learn Python or Java as a fresher?\nGive me a cloud roadmap.\nExplain SQL joins.\nSuggest best logic and complexity for an array problem.\nWhich certification should I do for DevOps?";
 }
 
 function activeQuizList() {

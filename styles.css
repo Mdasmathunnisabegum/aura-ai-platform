@@ -601,6 +601,16 @@ textarea:focus {
   background: #07101c;
 }
 
+.chat-link {
+  color: var(--blue);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.chat-link:hover {
+  text-decoration: underline;
+}
+
 .prompt-bar {
   display: grid;
   grid-template-columns: 1fr 110px;
